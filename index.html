@@ -105,9 +105,39 @@ footer .brand{font-size:21px}
 .close,.checkout{border-radius:5px}
 .checkout{background:#67418f}
 @media(max-width:650px){.hero h1{font-size:27px}.hero p{font-size:13px}}
+
+/* Fundo de céu estrelado AuroraMC no lugar do personagem */
+.character-backdrop{
+ position:fixed;inset:0;z-index:0;width:100%;height:100%;
+ pointer-events:none;opacity:1;filter:none;overflow:hidden;
+ background:
+  radial-gradient(ellipse at 78% 23%,rgba(94,45,132,.20),transparent 35%),
+  radial-gradient(ellipse at 18% 72%,rgba(57,35,91,.16),transparent 38%),
+  radial-gradient(1px 1px at 8% 14%,#fff 98%,transparent),
+  radial-gradient(1px 1px at 17% 37%,#d9c5ff 98%,transparent),
+  radial-gradient(1.5px 1.5px at 29% 9%,#fff 98%,transparent),
+  radial-gradient(1px 1px at 41% 26%,#fff 98%,transparent),
+  radial-gradient(1px 1px at 53% 12%,#cbb3ff 98%,transparent),
+  radial-gradient(1.5px 1.5px at 67% 43%,#fff 98%,transparent),
+  radial-gradient(1px 1px at 79% 12%,#fff 98%,transparent),
+  radial-gradient(1px 1px at 91% 31%,#d9c5ff 98%,transparent),
+  radial-gradient(1px 1px at 12% 61%,#fff 98%,transparent),
+  radial-gradient(1.5px 1.5px at 36% 78%,#fff 98%,transparent),
+  radial-gradient(1px 1px at 58% 68%,#d9c5ff 98%,transparent),
+  radial-gradient(1px 1px at 73% 87%,#fff 98%,transparent),
+  radial-gradient(1px 1px at 94% 74%,#fff 98%,transparent),
+  #0b0a0f;
+}
+.character-backdrop:after{
+ content:"";position:absolute;inset:0;
+ background:
+  radial-gradient(ellipse at 75% 48%,rgba(111,62,150,.10),transparent 45%),
+  radial-gradient(ellipse at 25% 20%,rgba(82,54,125,.08),transparent 42%);
+}
+@media(max-width:650px){.character-backdrop{opacity:1}}
 </style></head><body>
 <div class="topline"></div><header><div class="wrap nav"><a class="brand" href="#inicio"><span class="mark">♛</span><span class="brandWord">AURORA<em>MC</em></span></a><nav class="navlinks"><a href="#inicio">Início</a><a href="#loja">Produtos</a><a href="#apoiadores">Apoiadores</a></nav><div class="server"><span class="online"></span><span>LOJA AURORAMC</span><button onclick="copyServer()">▢</button></div><div class="actions"><button class="icon" onclick="alert('A área da conta será ativada em uma próxima etapa.')" aria-label="Minha conta">♙</button><button class="icon" onclick="openCart()" aria-label="Carrinho">♧<span class="count" id="count">0</span></button></div></div></header>
-<div class="character-backdrop" aria-hidden="true"><svg viewBox="0 0 360 650" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="avatarGlow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9d5ff"/><stop offset=".48" stop-color="#a855f7"/><stop offset="1" stop-color="#3b0764"/></linearGradient></defs><ellipse class="glow" cx="180" cy="600" rx="145" ry="28"/><g fill="url(#avatarGlow)" stroke="#d8b4fe" stroke-opacity=".35" stroke-width="3"><rect x="105" y="48" width="150" height="150"/><rect x="80" y="205" width="200" height="190"/><rect x="25" y="220" width="48" height="175"/><rect x="287" y="220" width="48" height="175"/><rect x="95" y="395" width="78" height="190"/><rect x="187" y="395" width="78" height="190"/></g><g fill="#160b20"><rect x="132" y="103" width="22" height="22"/><rect x="206" y="103" width="22" height="22"/><rect x="150" y="153" width="60" height="12"/></g><path d="M112 75l68-34 68 34" fill="none" stroke="#f3e8ff" stroke-width="8" opacity=".55"/><path d="M110 260h140M110 285h140" stroke="#f3e8ff" stroke-width="5" opacity=".18"/></svg></div><main><div class="wrap hero" id="inicio"><div class="heroBox"><div class="eyebrow">AURORAMC</div><h1>Encontre seu próximo benefício</h1><p>Escolha o pacote que combina com seu jeito de jogar.</p><a class="heroLink" href="#loja">Ver produtos</a></div></div>
+<div class="character-backdrop" aria-hidden="true"></div><main><div class="wrap hero" id="inicio"><div class="heroBox"><div class="eyebrow">AURORAMC</div><h1>Encontre seu próximo benefício</h1><p>Escolha o pacote que combina com seu jeito de jogar.</p><a class="heroLink" href="#loja">Ver produtos</a></div></div>
 <div class="wrap features"><a class="feature" href="#como-jogar"><b>GUIA</b><span>Começar a jogar</span></a><a class="feature" href="#como-jogar"><b>COMUNIDADE</b><span>Novidades AuroraMC</span></a></div><div class="wrap community"><div class="communityIcon">☏</div><div><strong>Comunidade AuroraMC</strong><small>Novidades, suporte e eventos</small></div></div>
 <div class="wrap" id="loja"><div class="sectionHead"><div><div class="eyebrow">CATÁLOGO</div><h2>Produtos</h2></div><select class="explore" id="filter" onchange="setFilter(this.value)"><option value="todos">▦ Todas categorias</option><option value="eventos">Eventos</option><option value="unban">Unban</option><option value="tokens">Tokens</option><option value="vips">VIPs</option></select></div><div id="sections"></div></div>
 <section class="wrap supporters" id="apoiadores"><div class="eyebrow">QUEM MAIS APOIOU NO MÊS</div><h2>Top 3 apoiadores</h2><div class="supporter first"><div class="avatar">👑</div><div><div class="rank">♛ 1º LUGAR</div><strong>Apoiador Aurora</strong><div class="first amount">R$ 0,00</div></div></div><div class="supporter"><div class="avatar">🧑‍🚀</div><div><div class="rank">2º LUGAR</div><strong>Em breve</strong></div><div class="amount">R$ 0,00</div></div><div class="supporter"><div class="avatar">🧑‍🎤</div><div><div class="rank">3º LUGAR</div><strong>Em breve</strong></div><div class="amount">R$ 0,00</div></div><p class="supportText">Os maiores apoiadores aparecerão aqui em breve.</p></section>
