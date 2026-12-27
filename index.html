@@ -21,7 +21,7 @@ const groups=[
 {key:'eventos',title:'Eventos',items:[['Aura','🩵','18,90','56,70',2],['Ego','🟧','24,90','74,70',2]]},
 {key:'unban',title:'Unban',items:[['Unban','🚫','14,85','44,55',3],['Unmute','🔇','19,90','59,70',2]]},
 {key:'tokens',title:'Tokens',items:[['250 Tokens','🪙','25,05','62,00',0],['600 Tokens','🪙','52,55','132,00',0],['1.300 Tokens','💰','98,55','245,00',0],['2.800 Tokens','💰','224,55','560,00',0],['6.300 Tokens','💎','503,55','1.430,00',0]]},
-{key:'vips',title:'VIPs',items:[['Premium','💜','22,49','67,47',2],['Elite','💚','37,49','112,47',2],['Eternal','💠','74,69','224,07',2],['Suite','🌈','187,25','561,75',2],['Tag Custom','✨','249,90','749,70',2]]}];
+{key:'vips',title:'VIPs',items:[['Premium','💜','22,49','67,47',2],['Elite','💚','37,49','112,47',2],['Eternal','💠','74,69','224,07',2],['VIP Aurora','🌈','187,25','561,75',2],['Tag Custom','✨','249,90','749,70',2]]}];
 let cart=[],filter='todos';const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 function render(){document.getElementById('sections').innerHTML=groups.filter(g=>filter==='todos'||g.key===filter).map(g=>'<section><div class="sectionHead"><h2>'+g.title+'</h2></div><div class="products">'+g.items.map((p,i)=>{let id=g.key+'-'+i;return '<article class="product"><div class="visual"><span class="discount">-60%</span>'+(p[4]?'<span class="options">'+p[4]+' opções</span>':'')+'<span class="productIcon">'+p[1]+'</span></div><div class="productInfo"><h3>'+p[0]+'</h3><div class="priceArea"><div class="old">R$ '+p[3]+'</div><div class="price"><small>R$</small> '+p[2]+'</div></div><button class="buy" onclick="addToCart(\''+id+'\')">Comprar</button></div></article>'}).join('')+'</div></section>').join('')}
 function setFilter(v){filter=v;render()}
